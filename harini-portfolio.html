@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harini Mannem - Full-Stack Developer & AI/ML Specialist</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #0f172a;
+      --secondary-color: #1e293b;
+      --accent-color: #0ea5e9;
+      --accent-dark: #0284c7;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --bg-light: #020617;
+      --border-color: #334155;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg-light) 0%, var(--primary-color) 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--accent-color) 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: 2rem;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--accent-color) 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 2rem 0 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat .number {
+      font-size: 2rem;
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    .stat .label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(14, 165, 233, 0.1);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-card {
+      background: var(--secondary-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-color), #06b6d4);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-color);
+      transform: translateY(-8px);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--accent-color);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-badge {
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--accent-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+    }
+
+    /* Skills Section */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .skill-group {
+      background: var(--secondary-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .skill-group-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-item {
+      background: rgba(14, 165, 233, 0.08);
+      color: var(--text-primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      border: 1px solid rgba(14, 165, 233, 0.15);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill-item:hover {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    /* Education Section */
+    .education-item {
+      background: var(--secondary-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 8px 8px 0;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .education-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .school-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 0.3rem;
+    }
+
+    .degree {
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .score {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Certifications */
+    .certifications {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cert-badge {
+      background: var(--secondary-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .cert-badge:hover {
+      border-color: var(--accent-color);
+      transform: translateY(-4px);
+    }
+
+    .cert-icon {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 0.8rem;
+    }
+
+    .cert-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-org {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Contact Section */
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      color: var(--accent-color);
+    }
+
+    .contact-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-color);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--accent-color);
+      color: var(--primary-color);
+      transform: translateY(-4px);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-color);
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero .stats {
+        gap: 2rem;
+      }
+
+      nav a {
+        margin-left: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="logo">HM</div>
+      <div>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Harini Mannem</h1>
+      <p class="subtitle">Full-Stack Developer & AI/ML Specialist | B.Tech CSE (AI & ML) | CGPA: 9.29</p>
+      <p style="margin-bottom: 2rem; color: var(--text-muted);">
+        <a href="https://github.com/HariniMannem" style="color: var(--accent-color); text-decoration: none; margin-right: 1.5rem;">GitHub</a>
+        <a href="https://www.linkedin.com/in/harini-mannem-310731322" style="color: var(--accent-color); text-decoration: none; margin-right: 1.5rem;">LinkedIn</a>
+        <a href="https://leetcode.com/u/HariniMannem/" style="color: var(--accent-color); text-decoration: none;">LeetCode</a>
+      </p>
+      
+      <div class="stats">
+        <div class="stat">
+          <div class="number">300+</div>
+          <div class="label">LeetCode Problems</div>
+        </div>
+        <div class="stat">
+          <div class="number">3</div>
+          <div class="label">Major Projects</div>
+        </div>
+        <div class="stat">
+          <div class="number">4</div>
+          <div class="label">Certifications</div>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-primary">
+          <i class="fas fa-envelope"></i> Get in Touch
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          <i class="fas fa-arrow-right"></i> View Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        
+        <div class="project-card">
+          <div class="project-title">FixTrack</div>
+          <p class="project-desc">
+            A comprehensive college repair management system that streamlines maintenance issue reporting. Students can report electrical, plumbing, and IT-related complaints through an intuitive web interface.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">MongoDB</span>
+            <span class="tech-badge">HTML/CSS</span>
+            <span class="tech-badge">Git</span>
+          </div>
+          <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+            <i class="fas fa-check"></i> Role-based access control • Complaint tracking • Real-time status updates
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title">Fraud Detection System</div>
+          <p class="project-desc">
+            Advanced machine learning model to classify credit card transactions as fraudulent or legitimate. Implements comprehensive data preprocessing and multiple classification algorithms for optimal accuracy.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Scikit-learn</span>
+            <span class="tech-badge">Pandas</span>
+            <span class="tech-badge">NumPy</span>
+            <span class="tech-badge">Matplotlib</span>
+          </div>
+          <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+            <i class="fas fa-check"></i> Data preprocessing • Feature analysis • Precision & Recall optimization
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title">Student Marks Validator</div>
+          <p class="project-desc">
+            Java-based desktop application with intuitive GUI for automated student mark validation and grade generation. Built with solid OOP principles for maintainability and scalability.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">Swing</span>
+            <span class="tech-badge">OOP</span>
+            <span class="tech-badge">Eclipse</span>
+          </div>
+          <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+            <i class="fas fa-check"></i> Modular design • User-friendly GUI • Automated grade calculation
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-container">
+        
+        <div class="skill-group">
+          <div class="skill-group-title">
+            <i class="fas fa-code"></i> Languages
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">Java</div>
+            <div class="skill-item">Python</div>
+            <div class="skill-item">C</div>
+            <div class="skill-item">SQL</div>
+            <div class="skill-item">JavaScript</div>
+            <div class="skill-item">HTML/CSS</div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">
+            <i class="fas fa-sitemap"></i> Data Structures & Algorithms
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">Arrays</div>
+            <div class="skill-item">Linked Lists</div>
+            <div class="skill-item">Stacks & Queues</div>
+            <div class="skill-item">Trees & Graphs</div>
+            <div class="skill-item">Sorting & Searching</div>
+            <div class="skill-item">Maps & Sets</div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">
+            <i class="fas fa-tools"></i> Tools & Platforms
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">Git & GitHub</div>
+            <div class="skill-item">VS Code</div>
+            <div class="skill-item">Eclipse</div>
+            <div class="skill-item">Jupyter</div>
+            <div class="skill-item">MongoDB</div>
+            <div class="skill-item">Node.js</div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">
+            <i class="fas fa-lightbulb"></i> Core Competencies
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">Object-Oriented Programming</div>
+            <div class="skill-item">Machine Learning</div>
+            <div class="skill-item">Full-Stack Development</div>
+            <div class="skill-item">Database Design</div>
+            <div class="skill-item">Problem Solving</div>
+            <div class="skill-item">System Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education & Achievements</h2>
+      
+      <div style="margin-bottom: 3rem;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--accent-color);">Academic Background</h3>
+        
+        <div class="education-item">
+          <div class="school-name">CMR College of Engineering and Technology</div>
+          <div class="degree">B.Tech in CSE (AI & ML)</div>
+          <div class="timeline">August 2024 – May 2028</div>
+          <div class="score"><i class="fas fa-star"></i> CGPA: 9.29</div>
+        </div>
+
+        <div class="education-item">
+          <div class="school-name">Sri Chaitanya Junior Kalasala</div>
+          <div class="degree">Intermediate (MPC)</div>
+          <div class="timeline">May 2022 – May 2024</div>
+          <div class="score"><i class="fas fa-star"></i> Percentage: 97.3%</div>
+        </div>
+
+        <div class="education-item">
+          <div class="school-name">Vijaya High School</div>
+          <div class="degree">Secondary Education</div>
+          <div class="timeline">Until 2022</div>
+          <div class="score"><i class="fas fa-star"></i> GPA: 9.7</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--accent-color);">Certifications</h3>
+        <div class="certifications">
+          <div class="cert-badge">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-name">Salesforce Certified</div>
+            <div class="cert-org">Agentforce Specialist</div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-name">Cisco Certification</div>
+            <div class="cert-org">Networking Fundamentals</div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-name">Infosys Springboard</div>
+            <div class="cert-org">Professional Development</div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-name">Cambridge English</div>
+            <div class="cert-org">B1 Certificate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coding Profiles Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Coding Profiles</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 800px; margin: 0 auto;">
+        <div style="background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+          <i class="fas fa-code" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+          <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">LeetCode</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">300+ Problems Solved</div>
+        </div>
+        <div style="background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+          <i class="fas fa-cube" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+          <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">CodeChef</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Active Contributor</div>
+        </div>
+        <div style="background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+          <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+          <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">GeeksforGeeks</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Learning & Contributing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="contact-content">
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">
+          I'm always interested in hearing about new opportunities and interesting projects. Feel free to reach out!
+        </p>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <a href="mailto:harinimannem2007@gmail.com" class="contact-link">harinimannem2007@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <a href="tel:+918341188687" class="contact-link">+91 83411 88687</a>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/harini-mannem-310731322" class="social-icon" title="LinkedIn" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/HariniMannem" class="social-icon" title="GitHub" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://leetcode.com/u/HariniMannem/" class="social-icon" title="LeetCode" target="_blank">
+            <i class="fas fa-code"></i>
+          </a>
+          <a href="mailto:harinimannem2007@gmail.com" class="social-icon" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2024 Harini Mannem. Built with passion for technology and problem-solving.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Add scroll animation for cards
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.project-card, .skill-group, .education-item, .cert-badge').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+
+    // Add keyframe animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
